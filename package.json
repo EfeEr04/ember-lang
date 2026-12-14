@@ -1,0 +1,27 @@
+{
+  "name": "ember-lang",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small programming language with a bytecode compiler, a stack VM and a web playground.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "ember": "node src/cli.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}

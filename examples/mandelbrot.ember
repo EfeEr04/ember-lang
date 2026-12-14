@@ -1,0 +1,25 @@
+let shades = " .:-=+*#%@";
+let width = 72;
+let height = 26;
+let limit = 40;
+
+fn escape_time(cx, cy) {
+  let x = 0;
+  let y = 0;
+  for step in range(limit) {
+    if x * x + y * y > 4 { return step; }
+    let next = x * x - y * y + cx;
+    y = 2 * x * y + cy;
+    x = next;
+  }
+  return limit;
+}
+
+for row in range(height) {
+  let line = "";
+  for col in range(width) {
+    let steps = escape_time(col / width * 3.2 - 2.2, row / height * 2.4 - 1.2);
+    line += shades[floor(steps / limit * (len(shades) - 1))];
+  }
+  print(line);
+}

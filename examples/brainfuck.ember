@@ -1,0 +1,37 @@
+fn jumps(code) {
+  let stack = [];
+  let table = {};
+  for i in range(len(code)) {
+    if code[i] == "[" { push(stack, i); }
+    if code[i] == "]" {
+      let open = pop(stack);
+      table[open] = i;
+      table[i] = open;
+    }
+  }
+  return table;
+}
+
+fn run(code) {
+  let table = jumps(code);
+  let tape = {};
+  let pointer = 0;
+  let pc = 0;
+  let output = "";
+  while pc < len(code) {
+    let op = code[pc];
+    let cell = tape[pointer] or 0;
+    if op == ">" { pointer += 1; }
+    else if op == "<" { pointer -= 1; }
+    else if op == "+" { tape[pointer] = (cell + 1) % 256; }
+    else if op == "-" { tape[pointer] = (cell - 1) % 256; }
+    else if op == "." { output += chr(cell); }
+    else if op == "[" and cell == 0 { pc = table[pc]; }
+    else if op == "]" and cell != 0 { pc = table[pc]; }
+    pc += 1;
+  }
+  return output;
+}
+
+let hello = "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.";
+print(run(hello));

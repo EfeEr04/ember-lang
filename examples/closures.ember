@@ -1,0 +1,23 @@
+fn counter(start) {
+  let count = start;
+  return {
+    next: fn() { count += 1; return count; },
+    reset: fn() { count = start; },
+  };
+}
+
+let a = counter(0);
+let b = counter(100);
+
+a.next();
+a.next();
+print("a:", a.next(), " b:", b.next());
+
+a.reset();
+print("a after reset:", a.next());
+
+let callbacks = [];
+for i in range(3) {
+  push(callbacks, fn() { return i * i; });
+}
+print("each loop turn has its own variable:", map(callbacks, fn(f) { return f(); }));

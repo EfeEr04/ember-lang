@@ -1,0 +1,16 @@
+fn memoize(f) {
+  let cache = {};
+  return fn(n) {
+    if !has(cache, n) { cache[n] = f(n); }
+    return cache[n];
+  };
+}
+
+let fib = memoize(fn(n) {
+  if n < 2 { return n; }
+  return fib(n - 1) + fib(n - 2);
+});
+
+for n in [10, 20, 40, 70] {
+  print("fib(" + n + ") =", fib(n));
+}

@@ -1,0 +1,16 @@
+let text = "the quick brown fox jumps over the lazy dog while the other dog sleeps";
+
+let counts = {};
+for word in split(text, " ") {
+  counts[word] = (counts[word] or 0) + 1;
+}
+
+let ranking = sort(keys(counts), fn(a, b) {
+  if counts[a] != counts[b] { return counts[b] - counts[a]; }
+  return ord(a[0]) - ord(b[0]);
+});
+
+for word in slice(ranking, 0, 5) {
+  let bar = join(map(range(counts[word]), fn(i) { return "#"; }), "");
+  print(bar + " " + word);
+}

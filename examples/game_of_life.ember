@@ -1,0 +1,44 @@
+let size = 16;
+let alive = {};
+
+fn key(x, y) { return x * size + y; }
+
+for cell in [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]] {
+  alive[key(cell[0], cell[1])] = true;
+}
+
+fn neighbours(x, y) {
+  let count = 0;
+  for dx in [-1, 0, 1] {
+    for dy in [-1, 0, 1] {
+      if dx == 0 and dy == 0 { continue; }
+      if has(alive, key((x + dx) % size, (y + dy) % size)) { count += 1; }
+    }
+  }
+  return count;
+}
+
+fn step() {
+  let next = {};
+  for x in range(size) {
+    for y in range(size) {
+      let n = neighbours(x, y);
+      if n == 3 or (n == 2 and has(alive, key(x, y))) { next[key(x, y)] = true; }
+    }
+  }
+  alive = next;
+}
+
+fn draw(title) {
+  print(title);
+  for y in range(size) {
+    print(join(map(range(size), fn(x) {
+      if has(alive, key(x, y)) { return "#"; }
+      return ".";
+    }), " "));
+  }
+}
+
+draw("generation 0");
+for i in range(24) { step(); }
+draw("generation 24");

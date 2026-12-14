@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ember Playground</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/web/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>ember<span>playground</span></h1>
+      <label>
+        Example
+        <select id="examples"></select>
+      </label>
+      <button id="share" type="button">Copy link</button>
+      <button id="run" type="button" class="primary">Run <kbd>Ctrl+Enter</kbd></button>
+    </header>
+    <main>
+      <section class="editor" aria-label="Source code">
+        <pre id="gutter" aria-hidden="true"></pre>
+        <div class="code">
+          <pre id="highlight" aria-hidden="true"></pre>
+          <textarea
+            id="source"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            wrap="off"
+            aria-label="Ember source code"
+          ></textarea>
+        </div>
+      </section>
+      <section class="results">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-output" aria-controls="panel">Output</button>
+          <button type="button" role="tab" id="tab-bytecode" aria-controls="panel">Bytecode</button>
+          <span id="status" role="status"></span>
+        </div>
+        <pre id="panel" role="tabpanel"></pre>
+      </section>
+    </main>
+    <script type="module" src="/src/web/main.ts"></script>
+  </body>
+</html>
